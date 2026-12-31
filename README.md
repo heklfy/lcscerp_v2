@@ -2,7 +2,7 @@
 
 本仓库仅用于存放 **LCSC ERP V2** 正式版的编译产物与在线更新包，**不包含任何源代码**。
 
-- 源码仓库：[heklfy/lcsc_erp](https://github.com/heklfy/lcsc_erp)（`v2-antd6` 分支）
+- 源码仓库：`heklfy/lcsc_erp`（私有仓库，不对外公开）
 - 国内镜像：[gitee.com/heklfy/lcscerp_v2](https://gitee.com/heklfy/lcscerp_v2)
 
 ## 仓库内容
@@ -57,4 +57,4 @@ sha256sum lcscerp_update_v2.0.5_amd64.tar.gz
 
 - **标签命名**：`v<版本>_bate`（例如 `v2.0.5_bate`），版本号来源于源码仓库 `app/core/config.py` 中的 `APP_VERSION`。
 - **发布方式**：由源码仓库的 GitHub Actions 自动构建。推送 tag 后，流水线编译 amd64 / arm64 更新包并生成 `manifest.json`，上传到本仓库的 Releases；源码仓库配置了 `GITEE_TOKEN` 时会同步发布到 Gitee 同名仓库。
-- 本仓库不处理 Issue / PR，问题请反馈到源码仓库 [heklfy/lcsc_erp](https://github.com/heklfy/lcsc_erp)。
+- 本仓库处理 Issue / PR；源码仓库为私有仓库，不对外公开，问题请在本仓库反馈。
