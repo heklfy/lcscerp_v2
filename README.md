@@ -54,6 +54,7 @@ sha256sum lcscerp_update_v2.0.6_amd64.tar.gz
 
 ## 版本与发布规则
 
-- **标签命名**：`v<版本>_bate`（例如 `v2.0.6_bate`）。
+- **标签命名**：`v<版本>_bate`（例如 `v2.0.7_bate`）。
 - **发布方式**：由发布流水线（GitHub Actions）自动构建。推送 tag 后，流水线编译 amd64 / arm64 升级包并生成 `manifest.json`，上传到本仓库的 Releases；配置了 `GITEE_TOKEN` 时会同步发布到 Gitee 同名仓库。
+- **Gitee 同步与保留策略**：Gitee 侧仅保留最近 5 个版本，更早版本会自动清理（受 Gitee 仓库附件总容量 1GB 限制，单个附件不超过 100MB）；历史版本请从本仓库 GitHub Releases 下载。
 - 本仓库只提供升级包，不提供源码或 Docker 镜像；问题可在本仓库 Issue 反馈。
