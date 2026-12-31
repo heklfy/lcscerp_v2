@@ -2,7 +2,6 @@
 
 本仓库仅用于存放 **LCSC ERP V2** 正式版的编译产物与在线更新包，**不包含任何源代码**。
 
-- 源码仓库：`heklfy/lcsc_erp`（私有仓库，不对外公开）
 - 国内镜像：[gitee.com/heklfy/lcscerp_v2](https://gitee.com/heklfy/lcscerp_v2)
 
 ## 仓库内容
@@ -14,7 +13,7 @@
 | 文件 | 说明 |
 | --- | --- |
 | `manifest.json` | 版本号、更新说明、各架构更新包文件名 / sha256 / 大小，供应用在线更新使用 |
-| `lcscerp_update_v<版本>_amd64.tar.gz` | x86_64 更新包（`lcerp.bin` + Nuitka 运行库 + `app/templates` + `app/static`） |
+| `lcscerp_update_v<版本>_amd64.tar.gz` | x86_64 更新包（`lcerp.bin` + 运行库 + `app/templates` + `app/static`） |
 | `lcscerp_update_v<版本>_arm64.tar.gz` | ARM64 更新包 |
 | `lcscerp_update_v<版本>_<架构>.tar.gz.sha256` | 对应更新包的 sha256 校验值 |
 
@@ -23,8 +22,8 @@
 解压后根目录布局与安装目录一致（Docker 容器内为 `/app`，裸机为运行 `lcerp.bin` 所在目录）：
 
 ```text
-lcerp.bin            # Nuitka 编译的可执行文件
-...                  # Nuitka standalone 运行时依赖（.so 等）
+lcerp.bin            # 可执行文件
+...                  # 运行时依赖（.so 等）
 app/templates/       # 后端模板
 app/static/          # 静态资源与前端 SPA 构建产物
 ```
@@ -39,7 +38,7 @@ app/static/          # 静态资源与前端 SPA 构建产物
 1. **检查更新**：应用会同时查询 Gitee 与 GitHub 两个更新源，自动选择版本较新的一个；同版本优先 Gitee，下载失败自动切换另一源作为备用镜像。
 2. **立即更新**：应用自动完成 下载 → sha256 校验 → 安全解压并校验包完整性 → 备份旧文件到 `instance/backups/update_before_v<版本>_<时间>/` → 原子替换 → 自动重启。
 3. **Docker 部署说明**：更新时替换的是容器内文件，替换后进程退出并由 `restart: unless-stopped` 自动拉起；**重建容器或重新拉取镜像会回到镜像内版本**，如需持久化请挂载 `/app` 目录或改用拉取新镜像的方式更新。
-4. 仅 Nuitka 正式编译版支持在线更新；源码开发模式只能检查版本，不能执行替换。
+4. 仅正式编译版支持在线更新；开发模式只能检查版本，不能执行替换。
 
 ## 手动下载与校验
 
@@ -55,6 +54,6 @@ sha256sum lcscerp_update_v2.0.5_amd64.tar.gz
 
 ## 版本与发布规则
 
-- **标签命名**：`v<版本>_bate`（例如 `v2.0.5_bate`），版本号来源于源码仓库 `app/core/config.py` 中的 `APP_VERSION`。
-- **发布方式**：由源码仓库的 GitHub Actions 自动构建。推送 tag 后，流水线编译 amd64 / arm64 更新包并生成 `manifest.json`，上传到本仓库的 Releases；源码仓库配置了 `GITEE_TOKEN` 时会同步发布到 Gitee 同名仓库。
-- 本仓库处理 Issue / PR；源码仓库为私有仓库，不对外公开，问题请在本仓库反馈。
+- **标签命名**：`v<版本>_bate`（例如 `v2.0.5_bate`），版本号来源于 `app/core/config.py` 中的 `APP_VERSION`。
+- **发布方式**：由发布流水线（GitHub Actions）自动构建。推送 tag 后，流水线编译 amd64 / arm64 更新包并生成 `manifest.json`，上传到本仓库的 Releases；配置了 `GITEE_TOKEN` 时会同步发布到 Gitee 同名仓库。
+- 本仓库处理 Issue / PR，问题请在本仓库反馈。
